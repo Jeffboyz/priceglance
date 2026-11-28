@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no" />
+    <title>PriceGlance — Even G2</title>
+    <style>
+      html, body {
+        margin: 0;
+        min-height: 100%;
+        background: #101010;
+        color: #e5e5e5;
+        font: 14px/1.5 -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+        touch-action: manipulation;
+        -webkit-text-size-adjust: 100%;
+        overscroll-behavior: none;
+      }
+      main {
+        max-width: 640px;
+        margin: 0 auto;
+        padding: 20px 16px 32px;
+        box-sizing: border-box;
+      }
+      h1 {
+        font-size: 18px;
+        margin: 0 0 4px;
+      }
+      #mode {
+        color: #9a9a9a;
+        font-size: 12px;
+        margin: 0 0 14px;
+      }
+      /* The stage mirrors the G2 display 1:1 — 576x288, green on black. */
+      #stage {
+        width: 100%;
+        aspect-ratio: 576 / 288;
+        background: #000;
+        border: 1px solid #2c2c2c;
+        border-radius: 6px;
+        box-sizing: border-box;
+        cursor: pointer;
+        user-select: none;
+        -webkit-user-select: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      #screen {
+        color: #00ff41;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: clamp(15px, 4.2vw, 27px);
+        line-height: 1.45;
+        white-space: pre;
+        text-align: center;
+        padding: 12px;
+      }
+      .hint {
+        color: #9a9a9a;
+        font-size: 12.5px;
+        margin-top: 12px;
+      }
+      footer {
+        color: #777;
+        font-size: 12px;
+        margin-top: 20px;
+        border-top: 1px solid #262626;
+        padding-top: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>PriceGlance</h1>
+      <p id="mode">Starting…</p>
+      <div id="stage" title="Click = tap on the glasses">
+        <div id="screen">Loading…</div>
+      </div>
+      <p class="hint">
+        On the glasses: tap = next / choose the flashing option · double-tap = exit.<br />
+        In this browser demo: click the display = tap · double-click = back to the
+        first price · keys: Space / Enter / → = tap, Esc = back.
+      </p>
+      <footer>Market data only, not financial advice. Prices: Binance public API.</footer>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
